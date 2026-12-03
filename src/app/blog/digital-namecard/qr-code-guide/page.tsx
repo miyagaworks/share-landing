@@ -1469,7 +1469,7 @@ export default function QRCodeNamecardGuide() {
               </div>
             </Link>
             <Link
-              href="/blog/sns-integration-business-card"
+              href="/blog/digital-namecard/sns-integration"
               className="bg-white p-6 rounded-lg shadow-md border border-gray-200 hover:shadow-lg transition-all group relative"
             >
               {/* 半透明の白いオーバーレイ */}

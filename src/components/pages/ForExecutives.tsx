@@ -283,7 +283,7 @@ export default function ForExecutives() {
                 </svg>
               </Link>
               <Link
-                href="/contact?inquiry=executive"
+                href="/support/contact?inquiry=executive"
                 className="inline-flex justify-center items-center px-6 py-3 border border-white rounded-md text-base font-medium text-white hover:bg-white/10 transition-all whitespace-nowrap"
               >
                 <span>詳細を問い合わせる</span>

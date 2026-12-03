@@ -668,7 +668,7 @@ export default function SNSIntegrationBusinessCard() {
               </p>
             </Link>
             <Link
-              href="/blog/qr-code-namecard-guide"
+              href="/blog/digital-namecard/qr-code-guide"
               className="bg-white p-6 rounded-lg shadow-md border border-gray-200 hover:shadow-lg transition-all"
             >
               <h3 className="text-lg font-semibold mb-3 text-primary">
