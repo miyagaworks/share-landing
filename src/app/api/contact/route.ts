@@ -147,27 +147,6 @@ ${htmlSignature}
 </div>
     `;
 
-    // 自動返信用のメール本文（HTML形式）
-    const autoReplyHtml = `
-<div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 5px;">
-  <p style="font-size: 16px; margin-bottom: 20px;">お問い合わせいただいた方へ</p>
-  
-  <p style="margin-bottom: 20px;">
-    お問い合わせありがとうございます。<br>
-    お問い合わせを受け付けました。${
-      contactType === "corporate"
-        ? "担当者より1営業日以内にご連絡いたします。"
-        : "内容を確認の上、必要に応じてご連絡いたします。"
-    }
-  </p>
-  
-${htmlSignature}
-  <p style="color: #6B7280; font-size: 13px; margin-top: 30px; padding-top: 10px; border-top: 1px solid #e2e8f0;">
-    ※このメールは自動送信されています。このメールには返信しないでください。
-  </p>
-</div>
-    `;
-
     try {
       // Resendを使用して管理者向けメールを送信
       const adminEmailResult = await resend.emails.send({
@@ -180,22 +159,6 @@ ${htmlSignature}
       if (adminEmailResult.error) {
         console.error("管理者向けメール送信エラー:", adminEmailResult.error);
         throw new Error(adminEmailResult.error.message);
-      }
-
-      // Resendを使用してユーザー向け自動返信メールを送信
-      const autoReplyResult = await resend.emails.send({
-        from: `${siteName} <${from}>`,
-        to: [email],
-        subject: `【${siteName}】お問い合わせを受け付けました`,
-        html: autoReplyHtml,
-      });
-
-      if (autoReplyResult.error) {
-        console.error("自動返信メール送信エラー:", autoReplyResult.error);
-        // 自動返信のエラーはユーザーに返さない（管理者には送信できているため）
-        console.warn(
-          "自動返信メールの送信に失敗しましたが、お問い合わせは正常に処理されました"
-        );
       }
 
       return NextResponse.json({
