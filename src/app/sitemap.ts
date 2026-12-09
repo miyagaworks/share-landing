@@ -149,7 +149,6 @@ const PAGES: Page[] = [
   { path: "/legal/transactions", lastModified: "2026-10-30", priority: 0.5 },
 
   // サポート
-  { path: "/support/contact", lastModified: "2025-07-17", priority: 0.5 },
   { path: "/support/faq", lastModified: "2026-10-30", priority: 0.5 },
   { path: "/support/help", lastModified: "2025-05-08", priority: 0.5 },
 ];
