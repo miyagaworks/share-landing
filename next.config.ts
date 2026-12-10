@@ -21,6 +21,11 @@ const nextConfig = {
         destination: 'https://app.sns-share.com/legal/terms',
         permanent: true,
       },
+      {
+        source: '/support/contact',
+        destination: 'https://app.sns-share.com/support/contact',
+        permanent: false,
+      },
     ];
   },
 
