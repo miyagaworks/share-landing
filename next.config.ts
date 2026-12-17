@@ -26,19 +26,21 @@ const nextConfig = {
         destination: 'https://app.sns-share.com/support/contact',
         permanent: false,
       },
+      {
+        source: '/partner',
+        destination: 'https://app.sns-share.com/partner',
+        permanent: false,
+      },
+      {
+        source: '/partner/:path*',
+        destination: 'https://app.sns-share.com/partner/:path*',
+        permanent: false,
+      },
     ];
   },
 
   async rewrites() {
     return [
-      {
-        source: '/partner',
-        destination: 'https://app.sns-share.com/partner',
-      },
-      {
-        source: '/partner/:path*',
-        destination: 'https://app.sns-share.com/partner/:path*',
-      },
       {
         source: '/api/auth/:path*',
         destination: 'https://app.sns-share.com/api/auth/:path*',
