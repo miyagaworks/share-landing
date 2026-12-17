@@ -26,30 +26,15 @@ const nextConfig = {
         destination: 'https://app.sns-share.com/support/contact',
         permanent: false,
       },
-    ];
-  },
-
-  async rewrites() {
-    return [
       {
         source: '/partner',
         destination: 'https://app.sns-share.com/partner',
+        permanent: false,
       },
       {
         source: '/partner/:path*',
         destination: 'https://app.sns-share.com/partner/:path*',
-      },
-      {
-        source: '/api/auth/:path*',
-        destination: 'https://app.sns-share.com/api/auth/:path*',
-      },
-      {
-        source: '/images/partner/:path*',
-        destination: 'https://app.sns-share.com/images/partner/:path*',
-      },
-      {
-        source: '/logo.svg',
-        destination: 'https://app.sns-share.com/logo.svg',
+        permanent: false,
       },
     ];
   },

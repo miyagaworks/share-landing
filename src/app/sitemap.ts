@@ -36,8 +36,6 @@
  *   出力すると <image:image><image:loc> として展開される。
  *
  * 掲載対象の判断:
- * - /partner は page.tsx を持たない。next.config.ts の rewrites で app.sns-share.com から
- *   配信されているため find では検出されないが、正規 URL はこちら側を指しているので掲載する。
  * - /blog/category/[slug] は除外。記事本体と内容が重複する一覧ページであり、
  *   対象カテゴリを列挙する仕組み（generateStaticParams）も未実装で静的に列挙できないため。
  * - /blog/digital-namecard は掲載しない。記事リストが未実装の空ページだったため
@@ -70,7 +68,7 @@ const PAGES: Page[] = [
   // トップページ
   { path: "", lastModified: "2026-10-30", priority: 1.0 },
 
-  // 主要導線（サービス紹介・トライアル・パートナー募集）
+  // 主要導線（サービス紹介・トライアル）
   {
     path: "/digital-namecard",
     lastModified: "2025-05-08",
@@ -78,9 +76,6 @@ const PAGES: Page[] = [
     images: ["/images/screenshots/profile-creation.webp"],
   },
   { path: "/free-trial", lastModified: "2026-10-30", priority: 0.9 },
-  // /partner のみ page.tsx が無く git から更新日を取得できないため、
-  // 移行前の public/sitemap.xml に記載されていた値をそのまま引き継いでいる。
-  { path: "/partner", lastModified: "2026-06-04", priority: 0.9 },
 
   // デジタル名刺 配下
   {

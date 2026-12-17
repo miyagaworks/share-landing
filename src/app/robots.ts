@@ -29,9 +29,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // /api/ 配下はクロール対象外。/api/auth/:path* は next.config.ts の
-      // rewrites で app.sns-share.com へ転送される認証 API のため、
-      // クロールさせる意味がない。
+      // /api/ 配下はクロール対象外。このサイトには今 /api/ の受け口が無いが、
+      // 止める決まりはそのまま残している。
       disallow: ["/api/"],
     },
     sitemap: "https://sns-share.com/sitemap.xml",
