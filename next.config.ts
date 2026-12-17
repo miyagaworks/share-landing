@@ -38,23 +38,6 @@ const nextConfig = {
       },
     ];
   },
-
-  async rewrites() {
-    return [
-      {
-        source: '/api/auth/:path*',
-        destination: 'https://app.sns-share.com/api/auth/:path*',
-      },
-      {
-        source: '/images/partner/:path*',
-        destination: 'https://app.sns-share.com/images/partner/:path*',
-      },
-      {
-        source: '/logo.svg',
-        destination: 'https://app.sns-share.com/logo.svg',
-      },
-    ];
-  },
 };
 
 module.exports = nextConfig;
